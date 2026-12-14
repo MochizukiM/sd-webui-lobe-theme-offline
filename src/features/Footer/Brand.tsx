@@ -1,10 +1,9 @@
 import { Logo } from '@lobehub/ui';
-import { createStyles, useThemeMode } from 'antd-style';
+import { createStyles } from 'antd-style';
 import { memo } from 'react';
 import { Flexbox } from 'react-layout-kit';
-import urlJoin from 'url-join';
 
-import { OFFICIAL_SITE, STATUS_URL } from '@/const/url';
+import { OFFICIAL_SITE } from '@/const/url';
 
 import Follow from './Follow';
 
@@ -34,7 +33,6 @@ const useStyles = createStyles(({ css, token }) => {
 
 const Brand = memo(() => {
   const { styles } = useStyles();
-  const { isDarkMode } = useThemeMode();
 
   return (
     <Flexbox className={styles.container} gap={16}>
@@ -44,14 +42,7 @@ const Brand = memo(() => {
       <div>Empowering your AI dreams</div>
       <div className={styles.description}>{COPYRIGHT}</div>
       <Follow />
-      <iframe
-        className={styles.status}
-        height="30"
-        loading={'lazy'}
-        scrolling="no"
-        src={urlJoin(STATUS_URL, `badge?theme=${isDarkMode ? 'dark' : 'light'}`)}
-        width="250"
-      />
+      {/* 本地化修改：移除指向 status.lobehub.com 的状态徽章 iframe，避免加载时连接作者站点 */}
     </Flexbox>
   );
 });

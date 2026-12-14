@@ -1,7 +1,7 @@
 import { consola } from 'consola';
 import type { StateCreator } from 'zustand/vanilla';
 
-import { getLatestVersion, getLocaleOptions, getSetting, getVersion, postSetting } from './api';
+import { DEFAULT_VERSION, getLocaleOptions, getSetting, getVersion, postSetting } from './api';
 import { DEFAULT_SETTING, type WebuiSetting } from './initialState';
 import type { Store } from './store';
 
@@ -32,8 +32,8 @@ export const createSettings: StateCreator<Store, [['zustand/devtools', never]], 
     set(() => ({ loading: false }), false, 'onInit');
   },
   onLoadLatestVersion: async() => {
-    const latestVersion = await getLatestVersion();
-    set(() => ({ latestVersion }), false, 'onLoadLatestVersion');
+    // 本地化修改：不再请求 GitHub releases（无网络时会挂起导致启动卡在加载画面），直接使用本地版本号
+    set(() => ({ latestVersion: DEFAULT_VERSION }), false, 'onLoadLatestVersion');
   },
   onLoadLocalOptions: async() => {
     const localeOptions = await getLocaleOptions();

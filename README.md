@@ -1,5 +1,15 @@
 <a name="readme-top"></a>
 
+> ## ⚠️ 非官方修改版 / Unofficial Fork
+>
+> 本仓库是 [lobehub/sd-webui-lobe-theme](https://github.com/lobehub/sd-webui-lobe-theme) 的修改版，基于 **v3.5.4**（上游 commit `8a5861a3`），修改日期 **2026-12-14**。
+>
+> **改动内容**：移除启动时阻塞的 GitHub 版本检查、移除品牌加载画面、切断加载期的全部外部请求，使主题在离线 / 无法访问外网的环境下也能正常加载。
+>
+> 详见 [NOTICE.md](./NOTICE.md) 与 [localize/手册.md](./localize/手册.md)。本项目与原项目无隶属关系，不代表原作者立场，整体仍按 **AGPL-3.0** 授权。
+
+---
+
 <div align="center">
 
 <img height="120" src="https://raw.githubusercontent.com/lobehub/lobe-assets/master/packages/assets-logo/assets/logo-3d.webp">

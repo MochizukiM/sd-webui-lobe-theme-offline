@@ -61,7 +61,8 @@ const GlobalLayout = memo<DivProps>(({ children }) => {
     setting && (
       <ThemeProvider
         customToken={genCustomToken}
-        enableWebfonts={setting.enableWebFont}
+        // 本地化修改：关闭远程 webfont 加载（会请求 registry.npmmirror.com 的 CSS），改用系统字体
+        enableWebfonts={false}
         themeMode={themeMode}
       >
         {children}

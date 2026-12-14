@@ -1,10 +1,8 @@
-import { useCdnFn } from '@lobehub/ui';
 import { consola } from 'consola';
 import { PropsWithChildren, Suspense, memo, useCallback, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 
 import pkg from '@/../package.json';
-import { Loading } from '@/components';
 import GlobalLayout from '@/layouts';
 import { useAppStore } from '@/store';
 
@@ -20,14 +18,10 @@ export const Layout = memo<PropsWithChildren>(({ children }) => {
     setCurrentTab: st.setCurrentTab,
     storeLoading: st.loading,
   }));
-  const genCdnUrl = useCdnFn();
+  // 本地化修改：favicon 不再向 registry.npmmirror.com 请求，改用内联透明占位图，零外部请求
   const genAssets = useCallback(
-    (path: string) =>
-      genCdnUrl({
-        path,
-        pkg: '@lobehub/assets-favicons',
-        version: 'latest',
-      }),
+    (_path: string) =>
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
     [],
   );
 
@@ -102,7 +96,8 @@ export const Layout = memo<PropsWithChildren>(({ children }) => {
         <link href="https://github.com/lobehub/sd-webui-lobe-theme" rel="canonical" />
       </Helmet>
       <GlobalLayout>
-        {storeLoading === false && loading === false ? children : <Loading />}
+        {/* 本地化修改：移除 LobeHub 加载画面，未就绪时渲染空内容，避免品牌启动屏 */}
+        {storeLoading === false && loading === false ? children : null}
       </GlobalLayout>
     </Suspense>
   );
