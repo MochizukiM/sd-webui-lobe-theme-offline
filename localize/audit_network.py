@@ -27,6 +27,7 @@ KNOWN_HOSTS = {
     "status.lobehub.com": "页脚状态徽章 iframe（启动时，页脚可见才加载）",
     "hub-apac-1.lobeobjects.space": "Logo 图片图床（启动时）",
     "registry.npmmirror.com": "webfont CSS / favicon CDN（启动时）",
+    "civitai.red": "Civitai 镜像站，按钮链接，不发请求",
     "gw.alipayobjects.com": "kitchen 主题 logo、截图背景（按需）",
     "raw.githubusercontent.com": "语法高亮 grammar（懒加载，自带超时）",
     "giscus.app": "评论组件（打开分享面板时）",
@@ -130,6 +131,9 @@ def main():
     print("    本地接口: %s" % (", ".join(sorted(set(local))) or "无"))
     print("    动态目标: %d 处（多为库内部 polyfill / 懒加载，需看上下文）" % dyn)
 
+    webfont_off = "enableWebfonts:!1" in s
+    favicon_inline = "@lobehub/assets-favicons" not in s
+
     print("\n[4] 域名统计")
     hosts = Counter(m.group(1) for m in re.finditer(r"https?://([A-Za-z0-9._-]+)", s))
     need_check = []
@@ -141,6 +145,8 @@ def main():
                 need_check.append(h)
         else:
             note = KNOWN_HOSTS.get(h, "仅链接/文案，不发请求")
+            if h == "registry.npmmirror.com" and webfont_off and favicon_inline:
+                note = "CDN 构造器残留字符串，已无调用方，不发请求"
             print("           %-36s x%-3d %s" % (h, n, note))
 
     print("\n[5] 结论")

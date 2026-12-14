@@ -39,7 +39,7 @@ const Actions = memo<ActionsProps>(() => {
       <Space.Compact>
         {!mobile && (
           <>
-            <a href="https://civitai.com/" rel="noreferrer" target="_blank">
+            <a href="https://civitai.red/" rel="noreferrer" target="_blank">
               <ActionIcon icon={CivitaiLogo} title="Civitai" />
             </a>
             <a

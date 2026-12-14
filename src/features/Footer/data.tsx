@@ -20,7 +20,7 @@ export const Resources = [
     description: 'Art models',
     openExternal: true,
     title: 'Civitai',
-    url: 'https://civitai.com/',
+    url: 'https://civitai.red/',
   },
   {
     description: 'Artist Inspired Styles',

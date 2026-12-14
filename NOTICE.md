@@ -37,6 +37,7 @@ GET https://api.github.com/repos/lobehub/sd-webui-lobe-theme/releases/latest
 | 3 | `src/layouts/index.tsx` | 关闭 `enableWebfonts`（不再拉取远程字体 CSS） |
 | 4 | `src/features/Footer/Brand.tsx` | 移除 `status.lobehub.com` 状态徽章 iframe |
 | 5 | `javascript/main.js` | 上述改动同步到打包产物（该目录无 `node_modules`，无法重新构建，故直接修改产物）；Logo 图片内联为 data URI |
+| 6 | `src/features/Header/Actions.tsx`、`src/features/Footer/data.tsx` | Civitai 按钮与页脚链接改指 `civitai.red` 镜像站（仅改变跳转目标，不涉及网络行为） |
 
 改动后的效果：**启动阶段不再发起任何外部请求**，只保留本地 `/lobe/*` 接口。断网、被墙、纯内网环境下都能正常加载主题。
 

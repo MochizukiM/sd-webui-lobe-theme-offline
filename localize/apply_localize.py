@@ -98,11 +98,26 @@ PATCHES = [
         "applied": lambda s: "https://" + LOGO_HOST + "/logo-mono.svg" not in s,
         "only_main": False,
     },
+    {
+        "name": "Civitai 按钮改为 civitai.red 镜像",
+        "pattern": r'href:"https://civitai\.com/"',
+        "repl": 'href:"https://civitai.red/"',
+        "applied": lambda s: 'href:"https://civitai.red/"' in s,
+        "only_main": True,
+    },
+    {
+        "name": "页脚 Civitai 链接改为 civitai.red 镜像",
+        "pattern": r'url:"https://civitai\.com/"',
+        "repl": 'url:"https://civitai.red/"',
+        "applied": lambda s: 'url:"https://civitai.red/"' in s,
+        "only_main": True,
+    },
 ]
 
 
 def patch_file(path, is_main):
-    with open(path, encoding="utf-8") as f:
+    # newline="" 保留原始换行符（打包产物用 CRLF），避免整文件换行被改写
+    with open(path, encoding="utf-8", newline="") as f:
         src = f.read()
 
     out = src
