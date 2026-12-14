@@ -16,9 +16,11 @@
 <img height="120" src="https://raw.githubusercontent.com/lobehub/lobe-assets/master/packages/assets-logo/assets/split.svg">
 <img height="120" src="https://raw.githubusercontent.com/lobehub/lobe-assets/master/packages/assets-emoji/assets/a-button.webp">
 
-<h1 align="center">Lobe Theme</h1>
+<h1 align="center">Lobe Theme · Offline</h1>
 
 A modern interface framework designed for Stable Diffusion WebUI<br/>with an exquisite interface design, a highly customizable UI, and efficiency-boosting features.
+
+> **Unofficial fork** — 本仓库是 `sd-webui-lobe-theme` 的非官方修改版，仓库名中的 `offline` 表示其特性（移除启动联网依赖，可离线加载），不代表上游版本。
 
 English · [简体中文](./README.zh-CN.md) · [Changelog](./CHANGELOG.md) · [Report Bug][github-issues-link] · [Request Feature][github-issues-link]
 

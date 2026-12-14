@@ -5,6 +5,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 上游项目 | https://github.com/lobehub/sd-webui-lobe-theme |
+| 本仓库名 | `sd-webui-lobe-theme-offline` —— 后缀 `offline` 仅描述特性（可离线加载），**不是**上游的版本分支或官方命名 |
 | 基于版本 | v3.5.4（上游 commit `8a5861a3`） |
 | 修改日期 | 2026-12-14 |
 | 修改者 | [MochizukiM](https://github.com/MochizukiM) |
